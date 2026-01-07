@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+
+<style>
+  body {
+    background: white url("bg.png") repeat fixed center;
+  }
+
+  #wrapper {
+    text-align: center;
+    background: white;
+    overflow:auto;
+    margin: auto;
+    height: 50%;
+    width: 50%;
+    padding: 10px;
+  }
+
+  h2 {
+    background-color: transparent;
+    color: white;
+  }
+
+  h3 {
+    background-color: transparent;
+    color: white;
+  }
+
+  div {
+    background-color: transparent;
+    color: black;
+  }
+
+  #names {
+    width:1400px;
+    height:100px;
+    font-size:14pt;
+    background-color: white;
+    color: black;
+  }
+
+  #s {
+    background-color: gray;
+    color: white;
+  }
+
+  #get {
+    background-color: transparent;
+    color: white;
+  }
+</style>
+
+<body>
+
+<h2>Pokemon Matchup Generator</h2>
+
+<h3>Please enter player names, separated by spaces! e.g. (Alex Harold January)</h3>
+
+<form id ="info">
+  <label id="get" for="get">Names:</label><br>
+  <input type="text" id="names" name="names" value><br> 
+  <input type="submit" id="s" value="Generate">
+</form> 
+
+<div id="wrapper">
+</div>​
+
+</body>
+
+<script>
+
+function draftTeams(namesText) {
+
+  let names = String(namesText).split(" ");
+
+  if(names.length % 2 != 0) {
+    names.push("Ghost");
+  }
+
+  let namesRandom = [];
+
+  while(namesRandom.length < names.length) {
+    let randomIndex = Math.floor(Math.random() * names.length);        
+      if (!namesRandom.includes(names.at(randomIndex))) {
+        namesRandom.push(names.at(randomIndex));
+      }
+  }
+
+  let matchups = "";
+
+  for(let i = 0; i < namesRandom.length; i+= 2) {
+    matchups += namesRandom.at(i) + " Vs. " + namesRandom.at(i + 1) + "\n";
+  }
+    
+  return matchups;
+}
+
+const form = document.querySelector("#info");
+
+async function sendData() {
+  const data = new FormData(form);
+  let names = [];
+  
+  for(const value of data.values()) {
+    names.push(value);
+  }
+
+  let matchups = draftTeams(names);
+
+  var elm = document.getElementById('wrapper');
+  var d = document.createElement('div');
+  d.innerText = matchups;
+  elm.appendChild(d);
+}
+
+async function resetData() {
+  const elm = document.getElementById('wrapper');
+  elm.innerText = '';
+}
+
+// listen for form submission
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  resetData();
+  sendData();
+});
+</script>
+
+</html>
